@@ -43,7 +43,7 @@ h1 {
 }
 
 h2 {
-  font-size: 23px;
+  font-size: 24px;
   line-height: 1.4;
   text-align: center;
 }
@@ -173,15 +173,17 @@ button {
 }
 
 .feedback {
-  background: #ffffff;
-  border-radius: 20px;
-  padding: 22px;
+  background: white;
+  border: 1px solid #dce8df;
+  border-radius: 24px;
+  padding: 28px 22px;
   margin: 22px 0;
   text-align: center;
+  box-shadow: 0 4px 12px rgba(40, 75, 55, 0.04);
 }
 
 .feedback-emoji {
-  font-size: 45px;
+  font-size: 48px;
 }
 
 .primary {
@@ -192,8 +194,12 @@ button {
   background: #527d62;
   color: white;
   font-weight: 600;
-  padding: 15px;
-  margin: 12px 0;
+  padding: 16px;
+  margin: 22px 0 12px;
+}
+
+.primary:active {
+  background: #456b53;
 }
 
 .secondary {
@@ -207,9 +213,9 @@ button {
   margin: 12px 0;
 }
 
-.reset {
+.text-link {
   display: block;
-  margin: 20px auto;
+  margin: 18px auto;
   padding: 10px;
   background: transparent;
   border: none;
@@ -223,10 +229,6 @@ button {
   color: #718577;
   font-size: 13px;
   margin-top: 32px;
-}
-
-[hidden] {
-  display: none !important;
 }
 
 button:focus-visible,
@@ -328,26 +330,42 @@ input:focus-visible {
     <span>🐾 Met Kiki knuffelen</span>
   </label>
 
-  <div class="feedback" id="schoolFeedback" aria-live="polite" hidden>
-    <div class="feedback-emoji">🌟</div>
-    <h2>Goed gedaan!</h2>
-    <p>Je hebt je stappen afgevinkt.</p>
-    <button class="primary" onclick="showScreen('free')">
-      Ideeën voor mijn vrije tijd
-    </button>
-  </div>
+  <button class="primary" onclick="finishSchool()">
+    Ik ben klaar ✓
+  </button>
 
-  <p class="footer">
-    Iedere stap telt. Je hoeft niet alles perfect te doen.
-    Iets eten mag als je daar zin in hebt. 💚
-  </p>
-
-  <button class="reset" onclick="resetTasks()">
+  <button class="text-link" onclick="resetTasks()">
     ↻ Mijn lijst opnieuw beginnen
   </button>
 
-  <button class="secondary" onclick="showScreen('home')">
-    🏠 Terug naar het begin
+  <button class="text-link" onclick="showScreen('home')">
+    Terug naar het begin
+  </button>
+
+</section>
+
+<!-- AFSLUITING NA SCHOOL -->
+
+<section id="finished" class="screen">
+
+  <div class="feedback">
+
+    <div class="feedback-emoji">🌟</div>
+
+    <h1>Klaar voor nu!</h1>
+
+    <p id="finishText">
+      Waar heb je nu zin in?
+    </p>
+
+    <button class="primary" onclick="showScreen('free')">
+      🎨 Bekijk mijn vrijetijdsideeën
+    </button>
+
+  </div>
+
+  <button class="text-link" onclick="showScreen('home')">
+    Terug naar het begin
   </button>
 
 </section>
@@ -399,8 +417,8 @@ input:focus-visible {
     Jij mag kiezen wat bij jou past. 💚
   </p>
 
-  <button class="secondary" onclick="showScreen('home')">
-    🏠 Terug naar het begin
+  <button class="text-link" onclick="showScreen('home')">
+    Terug naar het begin
   </button>
 
 </section>
@@ -410,6 +428,7 @@ input:focus-visible {
 <section id="activity" class="screen">
 
   <div class="feedback">
+
     <div class="feedback-emoji" id="activityEmoji"></div>
 
     <h2 id="activityTitle"></h2>
@@ -417,14 +436,15 @@ input:focus-visible {
     <p id="activityText"></p>
 
     <p>Veel plezier! 💚</p>
+
   </div>
 
   <button class="primary" onclick="showScreen('free')">
     Andere ideeën bekijken
   </button>
 
-  <button class="secondary" onclick="showScreen('home')">
-    🏠 Terug naar het begin
+  <button class="text-link" onclick="showScreen('home')">
+    Terug naar het begin
   </button>
 
 </section>
@@ -463,9 +483,6 @@ function updateProgress() {
 
   document.getElementById('progressText').textContent =
     checked + ' van ' + tasks.length + ' afgevinkt';
-
-  document.getElementById('schoolFeedback').hidden =
-    checked !== tasks.length;
 }
 
 tasks.forEach(function(task) {
@@ -480,7 +497,21 @@ function resetTasks() {
   updateProgress();
 }
 
+function finishSchool() {
+  const allDone = Array.from(tasks).every(function(task) {
+    return task.checked;
+  });
+
+  document.getElementById('finishText').textContent =
+    allDone
+      ? 'Je stappen na school zitten erop. Waar heb je nu zin in?'
+      : 'Waar heb je nu zin in?';
+
+  showScreen('finished');
+}
+
 const activities = {
+
   sport: {
     emoji: '🏋️',
     title: 'Sporten in de sportschool',
@@ -504,6 +535,7 @@ const activities = {
     title: 'Tekenen',
     text: 'Pak je tekenspullen en teken waar jij zin in hebt. Het hoeft niet perfect te zijn.'
   }
+
 };
 
 function activity(name) {
