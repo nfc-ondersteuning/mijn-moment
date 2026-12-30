@@ -1,0 +1,529 @@
+
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#eaf4ee">
+<title>Mijn dag, mijn keuzes</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 24px 16px;
+  background: #eaf4ee;
+  color: #294b3b;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.logo {
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: #60816e;
+  margin-bottom: 24px;
+}
+
+h1 {
+  font-size: 29px;
+  line-height: 1.3;
+  text-align: center;
+  margin: 12px 0;
+}
+
+h2 {
+  font-size: 23px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.intro {
+  text-align: center;
+  color: #587362;
+  margin-bottom: 26px;
+}
+
+.screen {
+  display: none;
+}
+
+.screen.active {
+  display: block;
+  animation: appear 0.3s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+  border: 1px solid #dce8df;
+  border-radius: 20px;
+  background: white;
+  padding: 20px 17px;
+  margin: 12px 0;
+  text-align: left;
+  color: #294b3b;
+  box-shadow: 0 4px 12px rgba(40, 75, 55, 0.04);
+}
+
+.choice:active {
+  background: #f2f8f3;
+}
+
+.emoji {
+  font-size: 31px;
+  flex-shrink: 0;
+}
+
+.choice strong {
+  display: block;
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+.choice small {
+  display: block;
+  color: #718577;
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+.arrow {
+  margin-left: auto;
+  font-size: 24px;
+  color: #789784;
+}
+
+.check-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  background: white;
+  border: 1px solid #dce8df;
+  border-radius: 17px;
+  padding: 18px 15px;
+  margin: 12px 0;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.check-item input {
+  width: 23px;
+  height: 23px;
+  flex-shrink: 0;
+  accent-color: #608b71;
+}
+
+.check-item span {
+  font-size: 16px;
+}
+
+.check-item.done {
+  background: #dcecdf;
+}
+
+.check-item.done span {
+  text-decoration: line-through;
+  color: #64816d;
+}
+
+.progress-track {
+  height: 9px;
+  border-radius: 20px;
+  background: #d3e4d8;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0;
+  background: #729c80;
+  border-radius: 20px;
+  transition: width 0.3s;
+}
+
+.progress-text {
+  font-size: 13px;
+  text-align: center;
+  color: #587362;
+  margin: 8px 0 20px;
+}
+
+.feedback {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 22px;
+  margin: 22px 0;
+  text-align: center;
+}
+
+.feedback-emoji {
+  font-size: 45px;
+}
+
+.primary {
+  display: block;
+  width: 100%;
+  border: none;
+  border-radius: 16px;
+  background: #527d62;
+  color: white;
+  font-weight: 600;
+  padding: 15px;
+  margin: 12px 0;
+}
+
+.secondary {
+  display: block;
+  width: 100%;
+  border: 1px solid #b7cebe;
+  border-radius: 16px;
+  background: transparent;
+  color: #456b53;
+  padding: 13px;
+  margin: 12px 0;
+}
+
+.reset {
+  display: block;
+  margin: 20px auto;
+  padding: 10px;
+  background: transparent;
+  border: none;
+  color: #587362;
+  text-decoration: underline;
+  font-size: 14px;
+}
+
+.footer {
+  text-align: center;
+  color: #718577;
+  font-size: 13px;
+  margin-top: 32px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #527d62;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main class="container">
+
+<div class="logo">MIJN MOMENT 🌿</div>
+
+<!-- STARTSCHERM -->
+
+<section id="home" class="screen active">
+
+  <h1>Mijn dag, mijn keuzes</h1>
+
+  <p class="intro">
+    Waar wil je mee aan de slag?
+  </p>
+
+  <button class="choice" onclick="showScreen('school')">
+    <span class="emoji">🎒</span>
+    <span>
+      <strong>Wat te doen als ik uit school kom?</strong>
+      <small>Mijn stappen na school</small>
+    </span>
+    <span class="arrow">›</span>
+  </button>
+
+  <button class="choice" onclick="showScreen('free')">
+    <span class="emoji">🎨</span>
+    <span>
+      <strong>Wat kan ik doen in mijn vrije tijd?</strong>
+      <small>Ideeën naast gamen</small>
+    </span>
+    <span class="arrow">›</span>
+  </button>
+
+  <p class="footer">
+    Op jouw tempo, op jouw manier. 💚
+  </p>
+
+</section>
+
+<!-- NA SCHOOL -->
+
+<section id="school" class="screen">
+
+  <h1>🎒 Uit school</h1>
+
+  <p class="intro">
+    Fijn dat je thuis bent!<br>
+    Vink af wat je hebt gedaan.
+  </p>
+
+  <div class="progress-track">
+    <div class="progress-fill" id="progress"></div>
+  </div>
+
+  <p class="progress-text" id="progressText" aria-live="polite">
+    0 van 5 afgevinkt
+  </p>
+
+  <label class="check-item">
+    <input type="checkbox" class="task">
+    <span>🍱 Broodtrommel bij de afwasbak zetten</span>
+  </label>
+
+  <label class="check-item">
+    <input type="checkbox" class="task">
+    <span>📒 In de Plenda kijken of ik alles begrijp</span>
+  </label>
+
+  <label class="check-item">
+    <input type="checkbox" class="task">
+    <span>🥛 Een glas met drinken opdrinken</span>
+  </label>
+
+  <label class="check-item">
+    <input type="checkbox" class="task">
+    <span>🍎 Iets eten als ik daar zin in heb</span>
+  </label>
+
+  <label class="check-item">
+    <input type="checkbox" class="task">
+    <span>🐾 Met Kiki knuffelen</span>
+  </label>
+
+  <div class="feedback" id="schoolFeedback" aria-live="polite" hidden>
+    <div class="feedback-emoji">🌟</div>
+    <h2>Goed gedaan!</h2>
+    <p>Je hebt je stappen afgevinkt.</p>
+    <button class="primary" onclick="showScreen('free')">
+      Ideeën voor mijn vrije tijd
+    </button>
+  </div>
+
+  <p class="footer">
+    Iedere stap telt. Je hoeft niet alles perfect te doen.
+    Iets eten mag als je daar zin in hebt. 💚
+  </p>
+
+  <button class="reset" onclick="resetTasks()">
+    ↻ Mijn lijst opnieuw beginnen
+  </button>
+
+  <button class="secondary" onclick="showScreen('home')">
+    🏠 Terug naar het begin
+  </button>
+
+</section>
+
+<!-- VRIJE TIJD -->
+
+<section id="free" class="screen">
+
+  <h1>🎨 Mijn vrije tijd</h1>
+
+  <p class="intro">
+    Wat kan ik doen naast gamen?<br>
+    Kijk waar je vandaag zin in hebt.
+  </p>
+
+  <button class="choice" onclick="activity('sport')">
+    <span class="emoji">🏋️</span>
+    <span>
+      <strong>Sporten in de sportschool</strong>
+    </span>
+    <span class="arrow">›</span>
+  </button>
+
+  <button class="choice" onclick="activity('kiki')">
+    <span class="emoji">🐾</span>
+    <span>
+      <strong>Met Kiki een rondje wandelen</strong>
+    </span>
+    <span class="arrow">›</span>
+  </button>
+
+  <button class="choice" onclick="activity('homework')">
+    <span class="emoji">📚</span>
+    <span>
+      <strong>Huiswerk maken</strong>
+    </span>
+    <span class="arrow">›</span>
+  </button>
+
+  <button class="choice" onclick="activity('drawing')">
+    <span class="emoji">🎨</span>
+    <span>
+      <strong>Tekenen</strong>
+    </span>
+    <span class="arrow">›</span>
+  </button>
+
+  <p class="footer">
+    Jij mag kiezen wat bij jou past. 💚
+  </p>
+
+  <button class="secondary" onclick="showScreen('home')">
+    🏠 Terug naar het begin
+  </button>
+
+</section>
+
+<!-- GEKOZEN ACTIVITEIT -->
+
+<section id="activity" class="screen">
+
+  <div class="feedback">
+    <div class="feedback-emoji" id="activityEmoji"></div>
+
+    <h2 id="activityTitle"></h2>
+
+    <p id="activityText"></p>
+
+    <p>Veel plezier! 💚</p>
+  </div>
+
+  <button class="primary" onclick="showScreen('free')">
+    Andere ideeën bekijken
+  </button>
+
+  <button class="secondary" onclick="showScreen('home')">
+    🏠 Terug naar het begin
+  </button>
+
+</section>
+
+</main>
+
+<script>
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(function(screen) {
+    screen.classList.remove('active');
+  });
+
+  document.getElementById(id).classList.add('active');
+
+  window.scrollTo(0, 0);
+}
+
+const tasks = document.querySelectorAll('.task');
+
+function updateProgress() {
+  let checked = 0;
+
+  tasks.forEach(function(task) {
+    task.closest('.check-item').classList.toggle(
+      'done', task.checked
+    );
+
+    if (task.checked) {
+      checked++;
+    }
+  });
+
+  document.getElementById('progress').style.width =
+    (checked / tasks.length * 100) + '%';
+
+  document.getElementById('progressText').textContent =
+    checked + ' van ' + tasks.length + ' afgevinkt';
+
+  document.getElementById('schoolFeedback').hidden =
+    checked !== tasks.length;
+}
+
+tasks.forEach(function(task) {
+  task.addEventListener('change', updateProgress);
+});
+
+function resetTasks() {
+  tasks.forEach(function(task) {
+    task.checked = false;
+  });
+
+  updateProgress();
+}
+
+const activities = {
+  sport: {
+    emoji: '🏋️',
+    title: 'Sporten in de sportschool',
+    text: 'Lekker bewegen! Kies oefeningen die bij jou passen en sport op je eigen tempo.'
+  },
+
+  kiki: {
+    emoji: '🐾',
+    title: 'Met Kiki wandelen',
+    text: 'Even lekker naar buiten met Kiki. Kies een rondje waar jij zin in hebt.'
+  },
+
+  homework: {
+    emoji: '📚',
+    title: 'Huiswerk maken',
+    text: 'Kijk in je Plenda wat je kunt doen. Je kunt beginnen met één opdracht.'
+  },
+
+  drawing: {
+    emoji: '🎨',
+    title: 'Tekenen',
+    text: 'Pak je tekenspullen en teken waar jij zin in hebt. Het hoeft niet perfect te zijn.'
+  }
+};
+
+function activity(name) {
+  const item = activities[name];
+
+  document.getElementById('activityEmoji').textContent =
+    item.emoji;
+
+  document.getElementById('activityTitle').textContent =
+    item.title;
+
+  document.getElementById('activityText').textContent =
+    item.text;
+
+  showScreen('activity');
+}
+
+updateProgress();
+
+</script>
+
+</body>
+</html>
